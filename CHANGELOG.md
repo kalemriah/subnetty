@@ -2,13 +2,25 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH.
 
-## [1.1.1-beta] — 2026-11-27
+Builds before 1.0.1 were private pre-release builds. They were first labelled 1.0.0-beta, 1.1.0-beta and 1.1.1-beta, and were relabelled 0.1.0–0.3.0 at launch so the public release reads as 1.x.
+
+## [1.0.1] — 2026-11-27 (first public release)
+
+### Added
+- Live at **subnetty.kalemriah.com**, deployed on Vercel from the `main` branch of the GitHub repo.
+- `docs/maintaining.md`: project layout, release steps, hosting and renaming notes.
+
+### Changed
+- README rewritten for players: modes, settings, keyboard, privacy and install steps.
+- `.gitignore` now also covers Windows clutter, `.env` secrets, logs and editor folders.
+
+## [0.3.0] — 2026-11-27 (was 1.1.1-beta)
 
 ### Changed
 - **Renamed the game to Subnetty** (from the working name "Blockwise"). Updated the page title, share image, app name, default address (`subnetty.kalemriah.com`) and storage key. Progress saved under the old name doesn't carry over (pre-launch, testing only).
 - Tagline widened to "daily subnetting and network puzzles", since the game covers more than subnetting.
 
-## [1.1.0-beta] — 2026-11-27 (Sprint 1)
+## [0.2.0] — 2026-11-27 (Sprint 1, was 1.1.0-beta)
 
 ### Added
 - **Wire It address map:** shows which parts of the /24 are taken, how much is free, and a live preview of the block you're typing.
@@ -26,7 +38,7 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 - `docs/playtests/2026-11-27-mobile.md`: playtest results.
 - `docs/sprints/sprint-1.md`: issues, fixes and testing.
 
-## [1.0.0-beta] — 2026-11-26
+## [0.1.0] — 2026-11-26 (was 1.0.0-beta)
 
 ### Added
 - First project build: Full Stack, Boundaries, Fit, Wire It and Name That Topology.

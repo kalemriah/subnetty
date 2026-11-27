@@ -1,7 +1,7 @@
 # Sprint 1: playtest fixes (Nov 27, 2026)
 
 **Goal:** fix everything the Nov 27 mobile playtest turned up (see `docs/playtests/2026-11-27-mobile.md`).
-**Release:** 1.1.0-beta
+**Release:** 0.2.0 (labelled 1.1.0-beta at the time)
 
 | # | Type | Issue | Fix | Files | Status |
 |---|---|---|---|---|---|

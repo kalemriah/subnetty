@@ -1,5 +1,5 @@
 /* Offline support. Bump VERSION whenever you deploy changes so players get the new files. */
-const VERSION = 'subnetty-1.1.1-beta-1';
+const VERSION = 'subnetty-1.0.1';
 const SHELL = [
   '/', '/index.html', '/manifest.webmanifest',
   '/css/themes.css', '/css/base.css', '/css/desktop.css',

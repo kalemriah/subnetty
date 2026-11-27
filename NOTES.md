@@ -1,6 +1,6 @@
 # Project notes
 
-## Status (updated Nov 27, 2026, v1.1.0-beta)
+## Status (updated Nov 27, 2026, v1.0.1, live at subnetty.kalemriah.com)
 
 Name: **Subnetty** (decided Nov 27; see `docs/decisions.md`). Ready for Vercel, not deployed yet.
 
@@ -21,13 +21,13 @@ Name: **Subnetty** (decided Nov 27; see `docs/decisions.md`). Ready for Vercel, 
 - All Cisco/CompTIA cert names removed.
 
 ## Log
-- **Nov 26:** first project build (1.0.0-beta).
-- **Nov 27:** mobile playtest (`docs/playtests/2026-11-27-mobile.md`), then Sprint 1 fixed all 7 issues it found (`docs/sprints/sprint-1.md`, `CHANGELOG.md`). Renamed to Subnetty (1.1.1-beta).
+- **Nov 26:** first project build (0.1.0, was 1.0.0-beta).
+- **Nov 27:** mobile playtest (`docs/playtests/2026-11-27-mobile.md`), then Sprint 1 fixed all 7 issues it found (`docs/sprints/sprint-1.md`, `CHANGELOG.md`). Renamed to Subnetty (0.3.0). GitHub repo, Vercel deploy and subdomain set up; first public release 1.0.1.
 
 ## Next session
-1. Playtest 1.1.0-beta on mobile, especially the Wire It map and coach box. Copy the play log from Settings.
+1. Playtest 1.0.1 on mobile, especially the Wire It map and coach box. Copy the play log from Settings.
 2. ~~Check the name~~ Done 2026-11-27: clean on USPTO, web and DNS. Using subnetty.kalemriah.com for now.
-3. Push to GitHub, import into Vercel, add the subdomain in Porkbun (steps in README).
+3. ~~Push to GitHub, Vercel, subdomain~~ Done 2026-11-27 (see docs/maintaining.md).
 
 ## Backlog
 - **Octet:** new mode. Flip 8 bits to match a number (192 = 11000000) and build mask octets fast. Targets the mask weak spot.
