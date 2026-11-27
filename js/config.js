@@ -2,7 +2,7 @@
 const CONFIG = {
   name: 'Subnetty',
   tagline: 'Daily subnetting and network puzzles',
-  version: '1.1.1-beta',
+  version: '1.0.1',
   storageKey: 'subnetty',
   siteUrl: 'https://subnetty.kalemriah.com',
   defaultSkin: 'kr-dark'
