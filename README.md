@@ -1,90 +1,66 @@
 # Subnetty
 
-A free daily subnetting and network puzzle game. Plain HTML, CSS and JavaScript: no build step, no backend, no accounts. Progress and the play log stay in the player's browser.
+**Daily subnetting and network puzzles.** Free, no account, works on phone and desktop.
 
-> Daily subnetting and network puzzles. Named Nov 27, 2026 (see `docs/decisions.md`).
+▶ **Play: [subnetty.kalemriah.com](https://subnetty.kalemriah.com)**
+
+A new set of puzzles every day, the same for everyone, getting harder through the week. Each one takes a few minutes. Wrong answers explain what went wrong instead of just marking it red.
 
 ## Modes
 
-| Mode | What you do | Daily |
-|---|---|---|
-| Full Stack | Mask, network, broadcast, usable hosts, first and last host for one address (/8–/30) | Yes |
-| Boundaries | Tap the network, first, last, broadcast and next network on a grid of addresses | Yes |
-| Fit | Split a /24 and place teams on blocks big enough for them (VLSM) | Yes |
-| Wire It | Give every LAN and router link a subnet, set a gateway, watch the packet | Yes |
-| Name That Topology | 10 quick questions on topologies and data-center terms | Practice |
+| Mode | What you do |
+|---|---|
+| **Full Stack** | One address, step by step: mask, network, broadcast, usable hosts, first and last host |
+| **Boundaries** | Tap the network, first host, last host, broadcast and next network on a grid of addresses |
+| **Fit** | Split a /24 and fit each team into a block big enough for it (VLSM) |
+| **Wire It** | Give every LAN and router link a subnet, set the gateway, then watch the packet travel |
+| **Name That Topology** | Ten quick questions on network topologies and data-center terms (practice mode) |
 
-Daily puzzles are generated in the browser from the date, so everyone gets the same puzzle and there is no server to run. Difficulty rises through the week.
+Stuck? Tap the 💡 for a hint. Hints teach the method with a worked example on different numbers, so they never just hand you the answer.
 
-## Project layout
+## Settings
 
-```
-index.html              page shell, meta tags, theme set before first paint
-manifest.webmanifest    install-as-an-app details
-sw.js                   offline support (bump VERSION on every deploy)
-vercel.json             headers for Vercel
-og.png                  link-preview image (1200×630)
-icons/                  favicon, app icons, maskable icon
-css/themes.css          the six colour themes (edit colours here)
-css/base.css            layout, components, animation
-css/desktop.css         wide-screen layout, hover states, settings sheet
-js/config.js            name, version, storage key, site URL, theme list
-js/core.js              storage, toast, IP math, dates, seeded random, play log
-js/puzzles.js           daily/random generators and starter sets
-js/modes/*.js           one file per game mode (logic + screens)
-js/ui.js                home screen, top bar, how-to sheet, settings, share
-js/main.js              clicks, keyboard shortcuts, boot
-```
+- **Themes:** six colour themes, including dark, light and high contrast
+- **Fonts:** classic, monospace, mono numbers or your system font
+- **Address range:** practise any prefix, or focus on /24–/30, /16–/23 or /8–/15
+- **Hints, vibration** and **/31 router links** (RFC 3021) can each be switched on or off
 
-Scripts are plain (non-module) files loaded in order by `index.html`, so they share top-level names. Load order matters: `config` → `core` → `puzzles` → `modes/*` → `ui` → `main`.
+## Keyboard (desktop)
 
-## Run it locally
+- **Typing modes:** digits, `.`, `/`, Enter, Backspace. `H` shows a hint.
+- **Topology quiz:** `1`–`4` to answer, Enter for the next question.
+- **Fit:** `U` to undo, Enter to check.
+- **Esc** closes a panel or goes back home.
 
-Any static server works, for example:
+## Privacy
+
+There are no accounts, no tracking and no ads. Your streak, settings and play history are stored only in your browser.
+
+- **Settings → Save progress** off: nothing is stored, and anything already saved is wiped.
+- **Settings → Clear saved progress:** a fresh start that keeps your settings.
+- **Settings → Play log → Copy:** puts your recent guesses on the clipboard as JSON, handy for spotting your weak areas with a tutor or study tool. It's never sent anywhere.
+
+## Install it
+
+Subnetty works as an app. On a phone, open it in your browser and choose **Add to Home Screen**. After the first visit it also works offline.
+
+## Under the hood
+
+Plain HTML, CSS and JavaScript, with no framework, build step or backend. Daily puzzles are generated in the browser from the date using a seeded random number generator, which is how everyone gets the same puzzle with no server.
+
+To run it locally, serve the folder with any static server:
 
 ```
 python3 -m http.server 8080
 ```
 
-then open http://localhost:8080. (Offline mode only switches on over https, so you'll see it after deploying.)
+Then open http://localhost:8080.
 
-## Deploy on Vercel + Porkbun (subdomain of kalemriah.com)
+Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
-1. Push this folder to a new GitHub repo.
-2. In Vercel: **Add New → Project**, import the repo. Framework preset: **Other**. No build command, output directory is the repo root. Deploy.
-3. In the Vercel project: **Settings → Domains → Add** `subnetty.kalemriah.com`. Vercel shows the DNS record it wants (a CNAME for a subdomain).
-4. In Porkbun: **Domain Management → kalemriah.com → DNS**. Add the record exactly as Vercel shows it (type CNAME, host `subnetty`, answer = the value Vercel gives you). Save.
-5. Wait for Vercel to show the domain as valid; https is issued automatically.
-6. Every `git push` to the main branch now redeploys. Bump `VERSION` in `sw.js` each time so installed copies pick up the update.
+## Feedback
 
-Hosting note: Vercel's free Hobby plan is for non-commercial use. If you add paid features, ads or other income from the game, move to a paid plan or another host.
+Found a wrong answer or a bug? [Open an issue](https://github.com/kalemriah/subnetty/issues).
 
-## Renaming
-
-Change the name in all of these:
-
-- `js/config.js` → `name`, `siteUrl` (and `storageKey` only before launch, since changing it resets everyone's progress)
-- `index.html` → `<title>`, the meta descriptions, `og:` tags, the noscript line
-- `manifest.webmanifest` → `name`, `short_name`
-- `og.png` → regenerate with the new name
-- `index.html` theme script reads `localStorage['subnetty']`; keep it in sync with `storageKey`
-
-Before launch, check the name on Porkbun, a web search, and the USPTO trademark search.
-
-## Themes
-
-Six themes live in `css/themes.css`: Kalemriah Night (default dark), Kalemriah Day (default light), Paper, Midnight, Terminal and High contrast. Each sets the same variables, so adding a theme means copying a block, changing the colours and adding a line to `SKINS` in `js/config.js`.
-
-Result colours: `--g` first try, `--y` second try, `--o` third or later, `--x` missed. The share grid uses 🟩 🟦 🟧 ⬛ to match. (The game deliberately avoids Wordle's green/yellow/grey tile palette.)
-
-## Keyboard (desktop)
-
-- Typing modes: digits, `.`, `/`, Enter, Backspace. `H` shows a hint in Full Stack.
-- Name That Topology: `1`–`4` to answer, Enter for next.
-- Fit: `U` undo, Enter check, Esc drops the selected team.
-- Esc closes sheets or goes back home.
-
-## Play log
-
-Every guess, hint and move is stored in the browser (last 1,500 events). **Settings → Play log → Copy** puts it on the clipboard as JSON, ready to paste to a tutor or an AI for a weak-spot review. Nothing is sent anywhere.
-
+---
+Made by [Kalem Riah](https://kalemriah.com).
