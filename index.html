@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subnetty — daily subnetting and network puzzles</title>
+<meta name="description" content="Free daily subnetting and network puzzles: find the block, split a /24, address a network, and keep your streak.">
+<meta name="theme-color" content="#1b2b34">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Subnetty — daily subnetting and network puzzles">
+<meta property="og:description" content="Free daily subnetting puzzles. Find the block, split a /24, address a network.">
+<meta property="og:image" content="https://subnetty.kalemriah.com/og.png">
+<meta property="og:url" content="https://subnetty.kalemriah.com/">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* Set the theme before first paint so there is no flash of the wrong colours. */
+(function () {
+  var k = null;
+  try { k = (JSON.parse(localStorage.getItem('subnetty') || '{}')).skin; } catch (e) {}
+  var f = null;
+  try { f = (JSON.parse(localStorage.getItem('subnetty') || '{}')).font; } catch (e) {}
+  if (!k) k = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'kr-light' : 'kr-dark';
+  document.documentElement.dataset.skin = k;
+  if (f) document.documentElement.dataset.font = f;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&family=Zilla+Slab:wght@700&family=JetBrains+Mono:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/desktop.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px;font:16px system-ui">Subnetty needs JavaScript turned on to play.</p></noscript>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/modes/fullstack.js"></script>
+<script src="js/modes/boundaries.js"></script>
+<script src="js/modes/fit.js"></script>
+<script src="js/modes/wire.js"></script>
+<script src="js/modes/topology.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

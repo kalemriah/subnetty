@@ -1,0 +1,37 @@
+/* Wider screens: Fit and Wire It put the board beside the controls; hover feedback for mouse users. */
+.split{display:flex;flex-direction:column;flex:1}
+.col-b{display:flex;flex-direction:column;flex:1}
+.skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 6px}
+.skin{min-height:72px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px}
+.skin.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sw3{width:46px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line)}
+.sw3 i{width:10px;height:10px;border-radius:50%}
+.sheet{max-height:92dvh;overflow-y:auto}
+.foot{font-size:12px;color:var(--mute);margin:22px 0 26px;line-height:1.5}
+@media (hover:hover){
+.k:hover{background:var(--keyon)}
+.day:hover{transform:translateY(-2px)}
+.tile:hover,.segrow:hover,.chip:hover,.opt:hover,.pzb:hover{border-color:var(--ink)}
+.leaf:not(.own):hover{filter:brightness(1.12)}
+.listrow[data-a]:hover b{text-decoration:underline}
+}
+@media (min-width:960px){
+#app[data-view=fit],#app[data-view=wire]{max-width:1000px}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start;padding:0 18px}
+.split .col-a{position:sticky;top:12px}
+.split .pad{padding-left:0;padding-right:0}
+.split .chips,.split .seglist{margin-left:0;margin-right:0}
+.split .keys{padding-left:0;padding-right:0}
+.split .btns{padding-left:0;padding-right:0}
+.home .days{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#app{max-width:620px}
+}
+
+.fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 6px}
+.fontopt{min-height:76px;border:2px solid var(--line);border-radius:10px;background:var(--bg);text-align:left;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.fontopt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.fontopt b{font-size:14px}.fontopt small{font-size:11px;color:var(--mute)}
+.fontopt .fp{font-size:15px;font-weight:700}
+.fontopt[data-font-preview="mono-num"] .fp,.fontopt[data-font-preview="mono"] .fp,.fontopt[data-font-preview="mono"] b{font-family:var(--mono)}
+.fontopt[data-font-preview="default"] .fp,.fontopt[data-font-preview="default"] b{font-family:'Libre Franklin',system-ui,sans-serif}
+.fontopt[data-font-preview="system"] .fp,.fontopt[data-font-preview="system"] b{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
