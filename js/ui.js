@@ -39,10 +39,11 @@ return '<div class="top"><span style="width:44px"></span><span class="logo">' + 
 '<div class="lbl" style="text-align:center;margin-top:10px">New puzzles in <span id="cd">' + countdown() + '</span></div>' +
 '<h3 class="sec">More games</h3>' +
 '<button class="listrow" data-a="play" data-m="quiz" data-k="random">' + glyph('quiz') + '<span><b>Name That Topology</b><small>10 quick questions</small></span><span class="chev">›</span></button>' +
-'<div class="listrow"><span class="gly" style="background:var(--ink)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span><span><b>Unlimited practice</b><small>A fresh random puzzle each tap</small></span></div>' +
+'<h3 class="sec">Unlimited practice</h3><p class="secsub">A fresh random puzzle every tap.</p>' +
+'<div class="lbl" style="margin-top:2px">Prefix range · Full Stack &amp; Boundaries</div>' +
 '<div class="seg" role="radiogroup" aria-label="Prefix range for Full Stack and Boundaries practice">' + Object.keys(RANGES).map((k) => '<button role="radio" aria-checked="' + (rangeKey() === k) + '" class="' + (rangeKey() === k ? 'on' : '') + '" data-a="range" data-v="' + k + '">' + RANGES[k][2] + '</button>').join('') + '</div>' +
 '<div class="pz" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px">' + ['fs', 'bd', 'fit', 'wire'].map((m) => '<button class="pzb" style="border-color:' + ACC[m] + '" data-a="play" data-m="' + m + '" data-k="random">' + MODES[m] + '</button>').join('') + '</div>' +
-'<details class="more"><summary>Starter sets</summary>' +
+'<details class="more" open><summary>Starter sets</summary>' +
 '<div class="lbl" style="margin:10px 0 6px">Full Stack</div><div class="pz">' +
 FS.map((z, i) => { const done = d['fs' + i]; return '<button class="pzb' + (done ? ' done' : '') + '" data-a="play" data-m="fs" data-k="starter" data-v="' + i + '">#' + (i + 1) + ' /' + z.p + '<small>' + (done ? done + ' ✓' : z.d) + '</small></button>'; }).join('') + '</div>' +
 '<div class="lbl" style="margin:14px 0 6px">Fit</div><div class="pz">' +
