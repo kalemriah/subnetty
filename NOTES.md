@@ -25,9 +25,7 @@ Name: **Subnetty** (decided Nov 27; see `docs/decisions.md`). Ready for Vercel, 
 - **Nov 27:** mobile playtest (`docs/playtests/2026-11-27-mobile.md`), then Sprint 1 fixed all 7 issues it found (`docs/sprints/sprint-1.md`, `CHANGELOG.md`). Renamed to Subnetty (0.3.0). GitHub repo, Vercel deploy and subdomain set up; first public release 1.0.1.
 
 ## Next session
-1. Playtest 1.0.1 on mobile, especially the Wire It map and coach box. Copy the play log from Settings.
-2. ~~Check the name~~ Done 2026-11-27: clean on USPTO, web and DNS. Using subnetty.kalemriah.com for now.
-3. ~~Push to GitHub, Vercel, subdomain~~ Done 2026-11-27 (see docs/maintaining.md).
+See `docs/roadmap.md` → **Sprint 2: Polish and links** (playtest, settings headers, W/L and accuracy stats, readable weak-spots card and export, cross-links, starter sets open by default, .gitattributes).
 
 ## Backlog
 - **Octet:** new mode. Flip 8 bits to match a number (192 = 11000000) and build mask octets fast. Targets the mask weak spot.
