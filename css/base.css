@@ -131,6 +131,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .switch.on{background:var(--g2)}.switch.on i{transform:translateX(24px)}
 .more{margin-top:16px;border-top:1px solid var(--line);padding-top:4px}
 .more summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.more summary{list-style:none}.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:'▾';margin-left:auto;font-size:18px;color:var(--mute);transition:transform .2s}
+.more:not([open]) summary::after{transform:rotate(-90deg)}
+.secsub{font-size:13px;color:var(--mute);margin:-4px 0 0}
 .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:8;animation:fadeIn .2s ease both}
 .sheet{width:100%;max-width:500px;background:var(--bg);border-radius:18px 18px 0 0;padding:22px 20px 26px;animation:sheetUp .3s cubic-bezier(.2,.9,.3,1) both}
 .sheet h2{font-family:var(--font-display);font-size:30px;margin:4px 0 8px;line-height:1.1}
