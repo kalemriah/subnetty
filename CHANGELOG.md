@@ -4,6 +4,14 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 
 Builds before 1.0.1 were private pre-release builds. They were first labelled 1.0.0-beta, 1.1.0-beta and 1.1.1-beta, and were relabelled 0.1.0–0.3.0 at launch so the public release reads as 1.x.
 
+## [Unreleased] (Sprint 2, ships as 1.1.0)
+
+### Changed
+- **Home screen:** tappable things now look tappable. Starter sets start open with a ▾ arrow; "Unlimited practice" is a section heading instead of a fake button; the range chips are labelled "Prefix range · Full Stack & Boundaries". (#1, #2)
+
+### Chore
+- Added `.gitattributes` so text files always use LF line endings and images are treated as binary. Stops the CRLF warnings on Windows. (#3, #4)
+
 ## [1.0.1] — 2026-11-27 (first public release)
 
 ### Added
