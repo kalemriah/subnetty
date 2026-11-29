@@ -19,7 +19,7 @@ Planned work in order. Each sprint is a few sessions. Each item becomes a GitHub
 6. **Cross-links.** Subnetty footer → kalemriah.com; kalemriah.com home page and art gallery → Subnetty (art-portfolio repo, its own PR).
 7. ✅ **Home screen pass: tappable things look tappable** (Issue #1, PR #2). Starter sets open by default with a visible ▾; "Unlimited practice" restyled as a heading; range chips labelled "Prefix range · Full Stack & Boundaries". Rule: tappable = border, fill or arrow; everything else is plain text.
 8. ✅ **`.gitattributes`** to stop the LF/CRLF warnings (Issue #3, PR #4).
-9. **Wire It: smarter nudge on links** (from the Nov 28 playtest: 7 tries on R1–R2, guesses /24–/27, never a /30). After 2 misses on a segment, the note should point to the prefix first ("needs 2 hosts → 4 addresses → /30") and then to valid starts. Alignment errors should say the rule: the start must be a multiple of the block size.
+9. **Wire It: better hints after wrong answers** (from the Nov 28 playtest: 7 tries on R1–R2, guesses /24–/27, never a /30). After 2 misses on a segment, the note should point to the prefix first ("needs 2 hosts → 4 addresses → /30") and then to valid starts. Alignment errors should say the rule: the start must be a multiple of the block size.
 10. *(Optional)* **Puzzle numbering from launch.** Move `EPOCH` in `js/core.js` to Nov 27, 2026 so launch day is #1 (it counts from the first build, Nov 26). Changes only the label, not the puzzles.
 11. **Wire It fits on a phone screen** (Nov 28 night playtest: needs scrolling on mobile). Pin the input and keypad to the bottom, shrink the diagram on phones, compact segment list, hide the coach box after the first segment.
 12. **Resume in-progress puzzles.** Leaving mid-puzzle currently restarts it, which also lets you restart a daily to get tries back. Save the in-progress state of each daily (answers, tries, hints) and one practice puzzle per mode; home card shows "In progress"; "New puzzle" button for practice. Follows the Save progress toggle (memory only when off).
@@ -31,7 +31,7 @@ About 6–8 hours in total. Estimates include Issue → branch → PR → previe
 | Session | Items | Time |
 |---|---|---|
 | ✅ **A: Sat Nov 28, morning** | Home screen pass (PR #2) · `.gitattributes` (PR #4). Puzzle numbering moved later | ~45 min actual |
-| **B: Sun Nov 29, morning** | Wire It link nudge + phone layout · Settings section headers | ~2 hr |
+| **B: Sun Nov 29, morning** | Wire It better hints + phone layout · Settings section headers | ~2 hr |
 | **C: Mon Nov 30 (day off)** | Welcome card · W/L and accuracy stats · resume in-progress puzzles | ~3 hr |
 | **D: Tue Dec 1 (day off)** | Weak-spots card + readable export (builds on the stats) | ~2 hr |
 | **E: Wed Dec 2 (day off)** | Cross-links (two repos, two PRs) · release **1.1.0** + changelog | ~1 hr |

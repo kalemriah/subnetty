@@ -26,7 +26,7 @@ Name: **Subnetty** (decided Nov 27; see `docs/decisions.md`). Live at subnetty.k
 - **Nov 28:** second mobile playtest (`docs/playtests/2026-11-28-mobile.md`). Started Sprint 2 (`docs/sprints/sprint-2.md`): first Issue → branch → PR → preview → merge workflow. Merged the home screen tap-target pass (Issue #1, PR #2) and `.gitattributes` (Issue #3, PR #4, first squash merge).
 
 ## Next session
-Sprint 2, session B: Wire It link nudge, then Settings section headers. Start with `git fetch --prune` to clear stale branch names. Full list in `docs/roadmap.md`.
+Sprint 2, session B: Wire It better hints, then Settings section headers. Start with `git fetch --prune` to clear stale branch names. Full list in `docs/roadmap.md`.
 
 ## Backlog
 - **Octet:** new mode. Flip 8 bits to match a number (192 = 11000000) and build mask octets fast. Targets the mask weak spot.
