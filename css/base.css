@@ -157,3 +157,17 @@ html[data-font="mono"] .logo,html[data-font="mono"] h1,html[data-font="mono"] .s
 .mapb.cur{background:var(--g)}
 .mapghost{position:absolute;top:-3px;bottom:-3px;border:2px dashed var(--acc-t);border-radius:5px;background:color-mix(in srgb,var(--acc-t) 18%,transparent);pointer-events:none}
 .mapghost.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+
+/* Wire It on phones */
+@media (max-width:959px){
+.whead{margin-top:6px!important}
+.wsvg{height:170px;width:auto;max-width:100%}
+.seglist{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.seglist .segrow{min-height:44px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:4px 10px;font-size:13px}
+.seglist .segrow>b{font-size:13px}
+.wdock{position:sticky;bottom:0;z-index:2;background:var(--bg);box-shadow:0 -1px 0 var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.wdock .q{margin-top:8px}
+.wdock .hint{margin-top:4px}
+.wdock .keys{margin-top:0;padding-top:4px;padding-bottom:10px}
+.wdock .k{height:46px}
+}
