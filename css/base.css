@@ -171,3 +171,8 @@ html[data-font="mono"] .logo,html[data-font="mono"] h1,html[data-font="mono"] .s
 .wdock .keys{margin-top:0;padding-top:4px;padding-bottom:10px}
 .wdock .k{height:46px}
 }
+
+/* Settings sections */
+.sethead{font-size:18px;font-weight:800;color:var(--ink);margin:22px 0 2px;padding-top:16px;border-top:1px solid var(--line)}
+.sethead.first{margin-top:6px;padding-top:0;border-top:0}
+.listrow+.sethead{border-top:0;padding-top:6px}
