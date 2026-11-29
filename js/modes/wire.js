@@ -127,7 +127,7 @@ function vWireSvg() {
 const g = wireGeo(), z = wire.z;
 const segColor = (id) => wire.asg[id] ? 'var(--g)' : wire.sel === id ? 'var(--ink)' : 'var(--line)';
 const label = (id) => wire.asg[id] ? '.' + wire.asg[id].s + '/' + wire.asg[id].p : '?';
-let out = '<svg viewBox="0 0 ' + g.W + ' ' + g.H + '" width="100%" style="max-width:' + g.W + 'px;display:block;margin:0 auto" role="img" aria-label="Network diagram: ' + z.routers.join(', ') + ' in a chain, each with a LAN">';
+let out = '<svg class="wsvg" viewBox="0 0 ' + g.W + ' ' + g.H + '" width="100%" style="max-width:' + g.W + 'px;display:block;margin:0 auto" role="img" aria-label="Network diagram: ' + z.routers.join(', ') + ' in a chain, each with a LAN">';
 z.segs.filter((s) => s.kind === 'link').forEach((s, i) => {
 const x1 = g.xs[i], x2 = g.xs[i + 1], mx = (x1 + x2) / 2, c = segColor(s.id);
 out += '<g data-a="wsel" data-v="' + s.id + '" style="cursor:pointer"><line x1="' + x1 + '" y1="' + g.ry + '" x2="' + x2 + '" y2="' + g.ry + '" stroke="' + c + '" stroke-width="' + (wire.sel === s.id ? 5 : 4) + '"' + (wire.asg[s.id] ? '' : ' stroke-dasharray="6 5"') + '/>' +
@@ -180,7 +180,7 @@ function vWire() {
 const z = wire.z, sel = z.segs.find((s) => s.id === wire.sel);
 const list = '<div class="seglist">' + z.segs.map((s) => {
 const a = wire.asg[s.id];
-return '<button class="segrow' + (wire.sel === s.id ? ' on' : '') + (a ? ' ok' : '') + (fx.got === s.id ? ' pop' : '') + '" data-a="wsel" data-v="' + s.id + '"><span><b>' + s.name + '</b> <span class="lbl">' + (s.kind === 'link' ? 'router link · 2 hosts' : s.need + ' hosts') + '</span></span><b>' + (a ? wpre() + a.s + '/' + a.p : '—') + '</b></button>';
+return '<button class="segrow' + (wire.sel === s.id ? ' on' : '') + (a ? ' ok' : '') + (fx.got === s.id ? ' pop' : '') + '" data-a="wsel" data-v="' + s.id + '"><span><b>' + s.name + '</b> <span class="lbl">' + (s.kind === 'link' ? '2 hosts' : s.need + ' hosts') + '</span></span><b>' + (a ? wpre() + a.s + '/' + a.p : '—') + '</b></button>';
 }).join('') + '</div>';
 const color = wire.tone === 'warn' ? 'var(--warn)' : wire.tone === 'ok' ? 'var(--acc-t)' : 'var(--mute)';
 let q = '', pre = wpre();
@@ -189,10 +189,11 @@ else if (wire.phase === 'gw') { const g = z.segs.find((s) => s.id === z.gw); q =
 else q = 'Packet on its way…';
 const input = wire.phase === 'assign' || wire.phase === 'gw' ? '<div class="field' + (fx.bad ? ' bad shake' : '') + '"><span class="pre">' + pre + '</span><span>' + wire.typed + '</span><span class="caret"></span></div>' : '';
 return topbar(CONFIG.name, 'WIRE IT', 'wire') +
-'<div class="pad" style="margin-top:10px;display:flex;justify-content:space-between;align-items:flex-end"><div><div class="lbl">' + metaLabel(wire.meta, z) + '</div><div class="big">' + z.base + ' <span style="color:var(--acc-t)">/24</span></div></div><div class="lbl" style="text-align:right;max-width:44%">Give every LAN and link its own subnet</div></div>' +
+'<div class="pad whead" style="margin-top:10px;display:flex;justify-content:space-between;align-items:flex-end"><div><div class="lbl">' + metaLabel(wire.meta, z) + '</div><div class="big">' + z.base + ' <span style="color:var(--acc-t)">/24</span></div></div><div class="lbl" style="text-align:right;max-width:44%">Give every LAN and link its own subnet</div></div>' +
 '<div class="split"><div class="col-a"><div class="pad" style="margin-top:6px">' + vWireSvg() + '</div>' + vWireMap() + '</div><div class="col-b">' + list +
-'<div class="pad"><div class="q" style="font-size:15px">' + q + '</div>' + vWireCoach(sel) + input + '<div class="hint" style="min-height:20px;color:' + color + '">' + wire.note + '</div></div>' +
-(wire.phase === 'assign' || wire.phase === 'gw' ? keypad(true) : '') + '</div></div>';
+/* The question, input, feedback and keypad stay pinned to the bottom on phones so they never scroll out of view. */
+'<div class="wdock"><div class="pad">' + vWireCoach(sel) + '<div class="q" style="font-size:15px">' + q + '</div>' + input + '<div class="hint" style="min-height:20px;color:' + color + '">' + wire.note + '</div></div>' +
+(wire.phase === 'assign' || wire.phase === 'gw' ? keypad(true) : '') + '</div></div></div>';
 }
 function vWireDone() {
 const { rows, clean } = wire.result;
