@@ -11,7 +11,7 @@ First sprint run with the full team workflow: each change gets a GitHub Issue, i
 | Playtest 1.0.1 | — | — | ✅ Nov 28 (`docs/playtests/2026-11-28-mobile.md`) |
 | Home screen: tappable things look tappable | #1 | #2 (merge commit) | ✅ Nov 28 |
 | `.gitattributes` for line endings | #3 | #4 (squash) | ✅ Nov 28 |
-| Wire It link nudge | | | Next (session B) |
+| Wire It: better hints after wrong answers | | | Next (session B) |
 | Wire It fits on a phone screen | | | Next (session B) |
 | Settings section headers | | | Next (session B) |
 | First-visit welcome card | | | Session C |

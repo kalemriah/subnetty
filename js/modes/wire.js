@@ -32,6 +32,8 @@ if (!hit) out.push(st);
 }
 return out;
 }
+/* Plain-language sizing: hosts + 2 reserved addresses, rounded up to a block size. */
+const sizeHint = (seg) => { const b = segBest(seg); return seg.name + ' needs ' + seg.need + ' hosts. Add 2 for the network and broadcast addresses: ' + (seg.need + 2) + ' addresses, so the smallest block that fits is a /' + b + ' (' + size(b) + ' addresses).'; };
 const listStarts = (arr) => arr.slice(0, 4).map((x) => '.' + x).join(', ') + (arr.length > 4 ? '…' : '');
 function startWire(z, meta) {
 wire = { meta, z, asg: {}, tries: {}, sel: z.segs[0].id, typed: '', note: '', tone: '', phase: 'assign', gwTries: 0, gwOk: 0, packet: -1 };
@@ -54,15 +56,19 @@ const s = wire.z.segs.find((x) => x.id === wire.sel), t = wire.typed;
 const m = /^(\d{1,3})\/(\d{1,2})$/.exec(t);
 if (!m) { wire.note = 'Type it as start/prefix, like 64/26.'; wire.tone = 'warn'; fx.bad = true; return render(); }
 const st = Number(m[1]), p = Number(m[2]);
-const fail = (msg, why) => { wire.tries[s.id] = (wire.tries[s.id] || 0) + 1; wire.note = msg; wire.tone = 'warn'; fx.bad = true; wire.typed = ''; log({ type: 'wire-reject', seg: s.name, need: s.need, guess: t, why }); render(); };
+const fail = (msg, why) => { wire.tries[s.id] = (wire.tries[s.id] || 0) + 1;
+/* After two misses on the same segment, if the prefix itself is wrong, say which prefix it needs and where it can start. */
+if (hintsOn() && wire.tries[s.id] >= 2 && why !== 'range' && why !== 'prefix31' && p !== segBest(s)) { const b = segBest(s), fr = freeStarts(b, s.id); msg += ' ' + sizeHint(s) + (fr.length ? ' Free /' + b + ' starts: ' + listStarts(fr) + (fr.length > 4 ? '' : '.') : ''); }
+wire.note = msg; wire.tone = 'warn'; fx.bad = true; wire.typed = ''; log({ type: 'wire-reject', seg: s.name, need: s.need, guess: t, why }); render(); };
 if (st > 255) return fail('Each octet tops out at 255.', 'range');
 if (p === 31 && s.kind === 'link' && !allow31()) return fail('A /31 link is valid on real routers (RFC 3021), but exams expect a /30. Turn on /31 links in Settings to use them.', 'prefix31');
 if (p === 31 && s.kind !== 'link') return fail('A /31 has room for just two addresses, so it only suits a router-to-router link.', 'prefix');
 if (p < 24 || p > 31) return fail('Use a prefix from /24 to /30. You\'re carving up one /24, so nothing bigger than /24 fits.', 'prefix');
-if (st % size(p) !== 0) { const lo = st - (st % size(p)), hi = lo + size(p); return fail(hintsOn() ? '.' + st + ' isn\'t where a /' + p + ' starts. /' + p + ' blocks start at multiples of ' + size(p) + ': the nearest are .' + lo + (hi < 256 ? ' and .' + hi : '') + '.' : '.' + st + ' isn\'t a valid /' + p + ' network address.', 'alignment'); }
+if (st % size(p) !== 0) { const lo = st - (st % size(p)), hi = lo + size(p), all = []; for (let x = 0; x < 256; x += size(p)) all.push('.' + x);
+return fail(hintsOn() ? '.' + st + ' can\'t start a /' + p + '. A /' + p + ' is ' + size(p) + ' addresses, so it has to start on a multiple of ' + size(p) + (all.length <= 4 ? ': ' + all.join(', ') : ' (nearest: .' + lo + (hi < 256 ? ' or .' + hi : '') + ')') + '.' : '.' + st + ' isn\'t a valid /' + p + ' network address.', 'alignment'); }
 if (segUsable(s, p) < s.need) return fail(minusTwoNote(s.need, p) || 'Too small: a /' + p + ' has ' + usable(p) + ' usable hosts, ' + s.name + ' needs ' + s.need + '.' + (hintsOn() ? ' It needs at least a /' + segBest(s) + '.' : ''), 'too small');
 const clash = wire.z.segs.find((o) => o.id !== s.id && wire.asg[o.id] && st < wire.asg[o.id].s + size(wire.asg[o.id].p) && wire.asg[o.id].s < st + size(p));
-if (clash) { const fr = freeStarts(p, s.id); return fail('Overlaps ' + clash.name + ' (.' + wire.asg[clash.id].s + '/' + wire.asg[clash.id].p + ').' + (hintsOn() ? (fr.length ? ' Free /' + p + ' starts: ' + listStarts(fr) + '.' : ' No /' + p + ' is free any more. Check the map.') : ''), 'overlap'); }
+if (clash) { const fr = freeStarts(p, s.id); return fail('Overlaps ' + clash.name + ' (.' + wire.asg[clash.id].s + '/' + wire.asg[clash.id].p + ').' + (hintsOn() ? (fr.length ? ' Free /' + p + ' starts: ' + listStarts(fr) + (fr.length > 4 ? '' : '.') : ' No /' + p + ' is free any more. Check the map.') : ''), 'overlap'); }
 wire.asg[s.id] = { s: st, p }; fx.got = s.id; store.set('wireCoached', 1);
 const best = segBest(s);
 wire.note = s.name + ' → ' + wpre() + st + '/' + p + (hintsOn() && p < best ? '. Works, but a /' + best + ' would waste less.' : '.');
