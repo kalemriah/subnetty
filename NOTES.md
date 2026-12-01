@@ -1,6 +1,6 @@
 # Project notes
 
-## Status (updated Nov 28, 2026, v1.0.1 + unreleased Sprint 2 work, live at subnetty.kalemriah.com)
+## Status (updated Nov 30, 2026, v1.0.1 + unreleased Sprint 2 work, live at subnetty.kalemriah.com)
 
 Name: **Subnetty** (decided Nov 27; see `docs/decisions.md`). Live at subnetty.kalemriah.com (Vercel, auto-deploys `main`). Repo: github.com/kalemriah/subnetty.
 
@@ -24,9 +24,11 @@ Name: **Subnetty** (decided Nov 27; see `docs/decisions.md`). Live at subnetty.k
 - **Nov 26:** first project build (0.1.0, was 1.0.0-beta).
 - **Nov 27:** mobile playtest (`docs/playtests/2026-11-27-mobile.md`), then Sprint 1 fixed all 7 issues it found (`docs/sprints/sprint-1.md`, `CHANGELOG.md`). Renamed to Subnetty (0.3.0). GitHub repo, Vercel deploy and subdomain set up; first public release 1.0.1.
 - **Nov 28:** second mobile playtest (`docs/playtests/2026-11-28-mobile.md`). Started Sprint 2 (`docs/sprints/sprint-2.md`): first Issue → branch → PR → preview → merge workflow. Merged the home screen tap-target pass (Issue #1, PR #2) and `.gitattributes` (Issue #3, PR #4, first squash merge).
+- **Nov 29:** Wire It better hints (Issue #5, PR #6), Wire It phone layout (#7, #8), Settings section titles (#9, #10). All merged and live.
+- **Nov 30:** playtest log for Nov 29–30 (`docs/playtests/2026-11-30-mobile.md`). Router links now first-try /30s; weak spots are broadcast vs next network, gateway, the −2 rule at the edge, links in Fit, and big prefixes.
 
 ## Next session
-Sprint 2, session B: Wire It better hints, then Settings section headers. Start with `git fetch --prune` to clear stale branch names. Full list in `docs/roadmap.md`.
+Sprint 2, next batch: first-visit welcome card, W/L and accuracy stats, resume in-progress puzzles. Full list in `docs/roadmap.md`.
 
 ## Backlog
 - **Octet:** new mode. Flip 8 bits to match a number (192 = 11000000) and build mask octets fast. Targets the mask weak spot.

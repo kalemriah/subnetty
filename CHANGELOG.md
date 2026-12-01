@@ -9,6 +9,10 @@ Builds before 1.0.1 were private pre-release builds. They were first labelled 1.
 ### Changed
 - **Home screen:** tappable things now look tappable. Starter sets start open with a ▾ arrow; "Unlimited practice" is a section heading instead of a fake button; the range chips are labelled "Prefix range · Full Stack & Boundaries". (#1, #2)
 
+- **Wire It hints:** wrong starts now explain the rule (a block starts on a multiple of its size), and after two misses with the wrong prefix the message says how to size the segment and lists free starts. (#5, #6)
+- **Wire It on phones:** the question, input, feedback and keypad stay pinned to the bottom of the screen; segments show in two columns and the diagram is smaller, so the screen fits without scrolling. (#7, #8)
+- **Settings:** "Theme" and "Font" are now section titles, and the toggles are grouped under "Gameplay" and "Progress and data". (#9, #10)
+
 ### Chore
 - Added `.gitattributes` so text files always use LF line endings and images are treated as binary. Stops the CRLF warnings on Windows. (#3, #4)
 
