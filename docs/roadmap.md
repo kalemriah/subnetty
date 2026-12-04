@@ -64,6 +64,14 @@ From the Nov 28 night playtests, including two first-time players. Principle: ke
 ## Sprint 6: Octet mode
 - Flip 8 bits to match a number (192 = 11000000) and build mask octets fast
 
+## Sprint 7: Ports & Protocols (idea from Kalem, 12-04)
+Network+ (N10-009) expects about 25–30 well-known ports, and they're the part Kalem hasn't memorized. Same rules as the subnetting modes: hints teach, wrong answers explain.
+- **Match:** drag each protocol to its port (and TCP/UDP), timed, a new daily set
+- **Flashcards with spaced repetition:** the ones you miss come back sooner (pairs well with weak-spot practice below)
+- **Scenario questions:** "A user can't RDP in; which port must the firewall allow?" (how the exam actually asks)
+- Start with the Network+ list: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, TFTP 69, HTTP 80, POP3 110, NTP 123, IMAP 143, SNMP 161/162, LDAP 389, HTTPS 443, SMB 445, Syslog 514, SMTPS 587, LDAPS 636, IMAPS 993, POP3S 995, SQL Server 1433, MySQL 3306, RDP 3389, SIP 5060/5061
+- Check the final list against the official N10-009 objectives before building
+
 ## Later (backlog)
 - **Weak-spot practice:** uses the new stats and play log to serve more of what you miss
 - **Accessibility pass:** screen-reader labels, focus order, colour-blind check on result colours
