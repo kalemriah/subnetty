@@ -16,7 +16,7 @@ const nodes = [], edges = [], extra = [];
 const ring = (n, cx, cy, rad, rot) => Array.from({ length: n }, (_, i) => [cx + rad * Math.cos((i / n) * 2 * Math.PI - Math.PI / 2 + (rot || 0)), cy + rad * Math.sin((i / n) * 2 * Math.PI - Math.PI / 2 + (rot || 0))]);
 if (type === 'star') {
 extra.push('<rect x="52" y="8" width="196" height="184" rx="14" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 4" opacity=".5"/><text x="62" y="24" font-size="10" font-weight="800" fill="var(--ink)" opacity=".6">LAN</text>');
-nodes.push([150, 100, 'sw']); ring(6, 150, 100, 64).forEach((p) => { nodes.push([p[0], p[1], 'pc']); edges.push([0, nodes.length - 1]); });
+nodes.push([150, 100, 'sw', 'Switch']); ring(6, 150, 100, 64).forEach((p) => { nodes.push([p[0], p[1], 'pc']); edges.push([0, nodes.length - 1]); });
 }
 if (type === 'fullmesh') { ring(6, 150, 100, 80, Math.PI / 6).forEach((p) => nodes.push(p)); for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) edges.push([i, j]); }
 if (type === 'partial') { ring(6, 150, 100, 76).forEach((p) => nodes.push(p)); [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 3], [1, 4]].forEach((e) => edges.push(e)); }
@@ -41,10 +41,10 @@ nodes.forEach((n, i) => {
 const st = 'style="animation-delay:' + i * 40 + 'ms"';
 const [x, y, k, lab] = n;
 if (k === 'tap') s += '<circle cx="' + x + '" cy="' + y + '" r="3.5" fill="var(--ink)"/>';
-else if (k === 'sw') s += '<rect x="' + (x - 17) + '" y="' + (y - 11) + '" width="34" height="22" rx="5" fill="var(--g2)" class="nodepop" ' + st + '/>';
+else if (k === 'sw') { const w = lab ? 52 : 34; s += '<g class="nodepop" ' + st + '><rect x="' + (x - w / 2) + '" y="' + (y - 11) + '" width="' + w + '" height="22" rx="5" fill="var(--g2)"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="' + (lab ? 10 : 9) + '" font-weight="800" fill="var(--ink)">' + (lab || 'SW') + '</text></g>'; }
 else if (k === 'pc') s += '<g class="nodepop" ' + st + '><rect x="' + (x - 12).toFixed(1) + '" y="' + (y - 10).toFixed(1) + '" width="24" height="16" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><line x1="' + (x - 6).toFixed(1) + '" y1="' + (y + 10).toFixed(1) + '" x2="' + (x + 6).toFixed(1) + '" y2="' + (y + 10).toFixed(1) + '" stroke="var(--ink)" stroke-width="2.5"/></g>';
 else if (k === 'rt') s += '<circle cx="' + x + '" cy="' + y + '" r="18" fill="var(--g2)" class="nodepop" ' + st + '/>';
-else if (k === 'site') s += '<rect x="' + (x - 20) + '" y="' + (y - 13) + '" width="40" height="26" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5" class="nodepop" ' + st + '/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink)">' + lab + '</text>';
+else if (k === 'site') s += '<rect x="' + (x - (lab.length > 4 ? 26 : 20)) + '" y="' + (y - 13) + '" width="' + (lab.length > 4 ? 52 : 40) + '" height="26" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5" class="nodepop" ' + st + '/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink)">' + lab + '</text>';
 else s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5" class="nodepop" ' + st + '/>';
 });
 return s + '</svg>';
@@ -97,7 +97,7 @@ if (done && o === q.a) cls += ' right';
 else if (done && i === quiz.picked) cls += ' wrong shake';
 return '<button class="' + cls + '" data-a="qpick" data-v="' + i + '"' + (done ? ' aria-disabled="true"' : '') + '>' + o + '</button>';
 }).join('');
-const fb = done ? '<div class="hintbox" style="margin-top:12px"><b>' + (quiz.res[quiz.res.length - 1] ? 'Correct. ' : 'It\'s ' + q.a + '. ') + '</b>' + q.why + '</div><button class="cta" style="margin-top:12px" data-a="qnext">' + (quiz.at + 1 < quiz.qs.length ? 'Next' : 'See results') + '</button>' : '';
+const fb = done ? '<div class="hintbox" style="margin-top:12px"><b>' + (quiz.res[quiz.res.length - 1] ? 'Correct. ' : 'It\'s ' + q.a + '. ') + '</b>' + (q.card ? (q.note || '') + q.card : q.why) + '</div><button class="cta" style="margin-top:12px" data-a="qnext">' + (quiz.at + 1 < quiz.qs.length ? 'Next' : 'See results') + '</button>' : '';
 const ports = quiz.mode === 'ports';
 return topbar(CONFIG.name, ports ? 'PORTS' : 'TOPOLOGY', ports ? 'ports' : 'quiz') + prog +
 '<div class="pad"><div class="lbl" style="margin-top:12px">Question ' + (quiz.at + 1) + ' of ' + quiz.qs.length + (q.again ? ' · <span style="color:var(--warn)">missed last time</span>' : '') + '</div><div class="q" style="font-size:20px;margin-top:4px">' + q.q + '</div>' +

@@ -1,27 +1,27 @@
 /* Mode: Ports & Protocols (Sprint 7, first cut: a 10-question round on the quiz screens) */
 /* ---------- Ports ---------- */
 /* Network+ N10-009 objective 1.4, checked against Professor Messer's 1.4 lesson (Dec 4, 2026).
-   [name, port(s), TCP/UDP or '' when it isn't one clean answer, what it's for]. Same list as home-relay's /quiz ports. */
+   [name, port(s), TCP/UDP or '' when it isn't one clean answer, what it's for, full name, area of work]. Same list as home-relay's /quiz ports. */
 const PORTS = [
-['FTP', '20, 21', 'TCP', 'File transfer: 21 is control, 20 is data.'],
-['SSH / SFTP', '22', 'TCP', 'Encrypted remote shell; SFTP is file transfer over SSH.'],
-['Telnet', '23', 'TCP', 'Unencrypted remote shell. Replace it with SSH.'],
-['SMTP', '25', 'TCP', 'Sending mail between mail servers.'],
-['DNS', '53', '', 'Name resolution: UDP for queries, TCP for zone transfers.'],
-['DHCP', '67, 68', 'UDP', 'Automatic IP addressing: 67 is the server, 68 the client.'],
-['TFTP', '69', 'UDP', 'Simple file transfer with no login (switch firmware, PXE).'],
-['HTTP', '80', 'TCP', 'Unencrypted web.'],
-['NTP', '123', 'UDP', 'Time sync. Kerberos logins fail when clocks drift.'],
-['SNMP', '161, 162', 'UDP', 'Network monitoring: 161 for queries, 162 for traps.'],
-['LDAP', '389', 'TCP', 'Directory lookups, like Active Directory.'],
-['HTTPS', '443', 'TCP', 'Encrypted web (HTTP over TLS).'],
-['SMB', '445', 'TCP', 'Windows file and printer sharing (also called CIFS).'],
-['Syslog', '514', 'UDP', 'Sending logs to a central log server.'],
-['SMTP over TLS', '587', 'TCP', 'Mail submission from a client, encrypted.'],
-['LDAPS', '636', 'TCP', 'LDAP over TLS: encrypted directory lookups.'],
-['SQL Server', '1433', 'TCP', 'Microsoft SQL Server database.'],
-['RDP', '3389', 'TCP', 'Remote Desktop to Windows.'],
-['SIP', '5060, 5061', '', 'VoIP call setup; 5061 is SIP over TLS.']
+['FTP', '20, 21', 'TCP', 'File transfer: 21 is control, 20 is data.', 'File Transfer Protocol', 'Files · web hosting and older file drops'],
+['SSH / SFTP', '22', 'TCP', 'Encrypted remote shell; SFTP is file transfer over SSH.', 'Secure Shell / SSH File Transfer Protocol', 'Remote access · network and Linux admins on switch, router and server command lines'],
+['Telnet', '23', 'TCP', 'Unencrypted remote shell. Replace it with SSH.', 'Telnet (Teletype Network)', 'Remote access · old network gear; turn it off where you find it'],
+['SMTP', '25', 'TCP', 'Sending mail between mail servers.', 'Simple Mail Transfer Protocol', 'Email · mail servers and relays (Exchange, Microsoft 365)'],
+['DNS', '53', '', 'Name resolution: UDP for queries, TCP for zone transfers.', 'Domain Name System', 'Network basics · every network; first thing to check when "the internet is down"'],
+['DHCP', '67, 68', 'UDP', 'Automatic IP addressing: 67 is the server, 68 the client.', 'Dynamic Host Configuration Protocol', 'Network basics · every LAN; help desk sees it fail as 169.254.x.x addresses'],
+['TFTP', '69', 'UDP', 'Simple file transfer with no login (switch firmware, PXE).', 'Trivial File Transfer Protocol', 'Files · network team: switch and router firmware, config backups, PXE imaging'],
+['HTTP', '80', 'TCP', 'Unencrypted web.', 'Hypertext Transfer Protocol', 'Web · web servers and old intranet sites'],
+['NTP', '123', 'UDP', 'Time sync. Kerberos logins fail when clocks drift.', 'Network Time Protocol', 'Network basics · domain controllers and network gear; Active Directory depends on it'],
+['SNMP', '161, 162', 'UDP', 'Network monitoring: 161 for queries, 162 for traps.', 'Simple Network Management Protocol', 'Monitoring · NOC and monitoring tools polling switches, routers and printers'],
+['LDAP', '389', 'TCP', 'Directory lookups, like Active Directory.', 'Lightweight Directory Access Protocol', 'Directory · identity and access (IAM), Active Directory lookups'],
+['HTTPS', '443', 'TCP', 'Encrypted web (HTTP over TLS).', 'Hypertext Transfer Protocol Secure', 'Web · every website, SaaS app and SSO sign-in page'],
+['SMB', '445', 'TCP', 'Windows file and printer sharing (also called CIFS).', 'Server Message Block', 'Files · Windows file servers, mapped drives and shared printers; daily help desk tickets'],
+['Syslog', '514', 'UDP', 'Sending logs to a central log server.', 'System Logging Protocol', 'Monitoring and logs · network team and security (SIEM) collecting device logs'],
+['SMTP over TLS', '587', 'TCP', 'Mail submission from a client, encrypted.', 'Simple Mail Transfer Protocol, submission with TLS', 'Email · mail apps, and printers or scanners that send email'],
+['LDAPS', '636', 'TCP', 'LDAP over TLS: encrypted directory lookups.', 'Lightweight Directory Access Protocol over TLS', 'Directory · IAM: apps signing users in against Active Directory securely'],
+['SQL Server', '1433', 'TCP', 'Microsoft SQL Server database.', 'Microsoft SQL Server (Tabular Data Stream)', 'Database · DBAs and app support teams'],
+['RDP', '3389', 'TCP', 'Remote Desktop to Windows.', 'Remote Desktop Protocol', 'Remote access · help desk and sysadmins connecting to Windows PCs and servers'],
+['SIP', '5060, 5061', '', 'VoIP call setup; 5061 is SIP over TLS.', 'Session Initiation Protocol', 'Voice · VoIP phones and call servers (telecom team)']
 ];
 const PORT_SCEN = [
 ['rdp', 'A user can\'t connect with Remote Desktop through the firewall. Which port must it allow?', ['TCP 3389', 'TCP 443', 'TCP 22', 'TCP 445'], 'RDP listens on TCP 3389.'],
@@ -38,18 +38,26 @@ const PORT_SCEN = [
 ['sip', 'VoIP phones can\'t register with the call server. Which ports carry SIP?', ['5060/5061', '3389', '123', '69'], 'SIP uses 5060, and 5061 when it\'s encrypted with TLS.'],
 ['tftp', 'A switch pulls its firmware from a TFTP server. Which port must be reachable?', ['UDP 69', 'TCP 21', 'TCP 22', 'TCP 20'], 'TFTP is UDP 69, with no login, so keep it on trusted networks.']
 ];
+const SCEN_PROTO = { rdp: 'RDP', dns: 'DNS', apipa: 'DHCP', ntp: 'NTP', syslog: 'Syslog', trap: 'SNMP', telnet: 'SSH / SFTP', ldaps: 'LDAPS', smb: 'SMB', submit: 'SMTP over TLS', sql: 'SQL Server', sip: 'SIP', tftp: 'TFTP' };
+/* The full card shown after every answer: protocol, port, TCP/UDP, use and where you meet it at work. */
+function portCard(name) {
+const p = PORTS.find((x) => x[0] === name), [area, who] = p[5].split(' · ');
+const row = (k, v) => '<div style="display:flex;gap:10px;padding:3px 0"><span class="lbl" style="min-width:76px">' + k + '</span><span style="flex:1">' + v + '</span></div>';
+return '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)">' + row('Protocol', '<b>' + p[0] + '</b> · ' + p[4]) + row('Port', '<b>' + p[1] + '</b>') + row('TCP/UDP', p[2] || 'TCP + UDP') + row('Use', p[3]) + row('Area', '<b>' + area + '</b> · ' + who) + '</div>';
+}
 /* Every possible question, keyed, so a missed one can come back in a later round. */
 function portBank() {
 const out = {}, names = PORTS.map((p) => p[0]), nums = PORTS.map((p) => p[1]);
 const pickWrong = (r, right, pool) => pool.filter((x) => x !== right).sort(() => r() - 0.5).slice(0, 3);
 PORTS.forEach(([name, num, proto, what]) => {
+const card = portCard(name);
 const r = rng('ports-' + name), why = name + ': ' + num + (proto ? ' ' + proto : '') + '. ' + what;
-out['n2p:' + name] = { kind: 'fact', q: name + ' uses which port?', a: num, opts: pickWrong(r, num, nums).concat(num), why };
-out['p2n:' + name] = { kind: 'fact', q: 'Port ' + num + ' belongs to which protocol?', a: name, opts: pickWrong(r, name, names).concat(name), why };
-if (proto) out['tu:' + name] = { kind: 'fact', q: name + ' (' + num + ') runs over…', a: proto, opts: ['TCP', 'UDP', 'Both TCP and UDP', 'ICMP'], why: why + (proto === 'TCP' ? ' TCP: connection-oriented, reliable.' : ' UDP: connectionless, no handshake.') };
+out['n2p:' + name] = { kind: 'fact', q: name + ' uses which port?', a: num, opts: pickWrong(r, num, nums).concat(num), why, card };
+out['p2n:' + name] = { kind: 'fact', q: 'Port ' + num + ' belongs to which protocol?', a: name, opts: pickWrong(r, name, names).concat(name), why, card };
+if (proto) out['tu:' + name] = { kind: 'fact', q: name + ' (' + num + ') runs over…', a: proto, opts: ['TCP', 'UDP', 'Both TCP and UDP', 'ICMP'], why: why + (proto === 'TCP' ? ' TCP: connection-oriented, reliable.' : ' UDP: connectionless, no handshake.'), note: proto === 'TCP' ? 'TCP: connection-oriented, reliable.' : 'UDP: connectionless, no handshake.', card };
 });
-out['tu:DNS'] = { kind: 'fact', q: 'DNS (53) runs over…', a: 'Both TCP and UDP', opts: ['TCP', 'UDP', 'Both TCP and UDP', 'ICMP'], why: 'DNS queries use UDP 53; zone transfers and large answers use TCP 53.' };
-PORT_SCEN.forEach(([id, q, opts, why]) => { out['sc:' + id] = { kind: 'fact', q, a: opts[0], opts: opts.slice(), why }; });
+out['tu:DNS'] = { kind: 'fact', q: 'DNS (53) runs over…', a: 'Both TCP and UDP', opts: ['TCP', 'UDP', 'Both TCP and UDP', 'ICMP'], why: 'DNS queries use UDP 53; zone transfers and large answers use TCP 53.', note: 'Queries use UDP; zone transfers and large answers use TCP.', card: portCard('DNS') };
+PORT_SCEN.forEach(([id, q, opts, why]) => { out['sc:' + id] = { kind: 'fact', q, a: opts[0], opts: opts.slice(), why, note: why, card: portCard(SCEN_PROTO[id]) }; });
 Object.keys(out).forEach((k) => { out[k].key = k; });
 return out;
 }
