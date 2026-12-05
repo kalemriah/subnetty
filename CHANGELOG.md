@@ -11,6 +11,11 @@ Builds before 1.0.1 were private pre-release builds. They were first labelled 1.
 - **Learn the ports** (home screen, and after a Ports round): the ports grouped by job (web, email, remote access, files, directory, network basics, monitoring, database and voice), the unsafe → secure pairs, a TCP handshake vs UDP diagram, and a firewall diagram showing how the scenario questions think.
 
 ### Changed
+- **Name That Topology:** Star and Hub-and-spoke no longer look alike. Star is now PCs around a switch inside one LAN; Hub-and-spoke is an HQ in the middle with Branch sites in the corners on dashed WAN links.
+- **Switches are labelled** in the topology drawings ("Switch" in Star, "SW" elsewhere).
+- **Ports & Protocols:** every answer now shows the full card: protocol and full name, port, TCP/UDP, what it's used for, and the area of work you'll meet it in.
+
+### Changed
 - **Home screen:** tappable things now look tappable. Starter sets start open with a ▾ arrow; "Unlimited practice" is a section heading instead of a fake button; the range chips are labelled "Prefix range · Full Stack & Boundaries". (#1, #2)
 
 - **Wire It hints:** wrong starts now explain the rule (a block starts on a multiple of its size), and after two misses with the wrong prefix the message says how to size the segment and lists free starts. (#5, #6)

@@ -1,5 +1,5 @@
 /* Offline support. Bump VERSION whenever you deploy changes so players get the new files. */
-const VERSION = 'subnetty-1.0.1-ports';
+const VERSION = 'subnetty-1.0.2-topo-art';
 const SHELL = [
   '/', '/index.html', '/manifest.webmanifest',
   '/css/themes.css', '/css/base.css', '/css/desktop.css',
