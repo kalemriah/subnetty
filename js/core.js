@@ -111,7 +111,7 @@ setInterval(() => { const el = document.getElementById('cd'); if (el) el.textCon
 
 /* ---------- Play log ----------
    Kept only in this browser (last 1500 events). Settings > "Copy my play log" copies it
-   as JSON so you can paste it to a tutor (or Claude) for a review of weak spots. */
+   as JSON so you can share it with a tutor for a review of weak spots. */
 const LOGKEY = CONFIG.storageKey + '-log';
 const sess = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const memLog = [];
