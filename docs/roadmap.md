@@ -38,6 +38,8 @@ About 6–8 hours in total. Estimates include Issue → branch → PR → previe
 
 Order logic: quick wins first to learn the workflow, then fixes that help daily practice now, then stats before the weak-spots card that depends on them, and the release last.
 
+> **Order decided 12-04 (grill):** 1.1.0 (Sprint 2 C-E) by end of January 2027, one session per weekend; then **Sprint 7 Ports & Protocols moves up** (Net+ material, Subnetty is for Kalem first); then Sprints 3-6.
+
 ## Sprint 3: Learning pass
 From the Nov 28 night playtests, including two first-time players. Principle: keep the real technical terms front and centre, and make sure each one is explained. Never dumb the content down.
 1. **Basics page + tappable terms.** Reached from the ? button: prefix, mask, block size, network, broadcast, usable hosts, the −2 rule, each with a one-line example. Key words in hints are tappable for a one-line definition.
