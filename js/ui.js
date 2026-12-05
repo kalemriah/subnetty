@@ -8,7 +8,7 @@ bd: ['Tap the edges of the block.', ['Work out which block the host lives in.', 
 fit: ['Pack the /24.', ['Tap a block to split it in half.', 'Tap a team, then tap a block big enough for it. Tap a placed team to lift it off.', 'Use the smallest block that fits every team for a Perfect fit. Undo any time.']],
 wire: ['Address a real network.', ['Every LAN and every router-to-router link needs its own subnet from the /24.', 'Tap a segment, then type where it starts and its prefix, like 64/26.', 'Router links only need 2 hosts. Finish by setting one PC\'s gateway, then watch the packet travel.']],
 quiz: ['Name that topology.', ['Ten quick questions: name the diagram, or answer the fact.', 'Every answer explains why, so even misses teach you something.']],
-ports: ['Know your ports.', ['Ten quick questions on the Network+ ports: port to protocol, protocol to port, TCP or UDP, and real firewall problems.', 'Every answer explains why.', 'Ports you miss come back first next round, until you get them right.']]
+ports: ['Know your ports.', ['Ten quick questions on the Network+ ports: port to protocol, protocol to port, TCP or UDP, and real firewall problems.', 'Every answer explains why.', 'Ports you miss come back first next round, until you get them right.', 'New to them? Open Learn the ports from the home screen first.']]
 };
 let howto = null;
 const vHow = () => { const h = HOWTO[howto]; return '<div class="sheet-bg" data-a="closehow"><div class="sheet" data-a="noop" role="dialog" aria-modal="true" aria-label="How to play"><div class="lbl">How to play · ' + MODES[howto] + '</div><h2>' + h[0] + '</h2><ul>' + h[1].map((x) => '<li>' + x + '</li>').join('') + '</ul><button class="cta go" data-a="closehow">Let\'s play</button></div></div>'; };
@@ -42,6 +42,7 @@ return '<div class="top"><span style="width:44px"></span><span class="logo">' + 
 '<h3 class="sec">More games</h3>' +
 '<button class="listrow" data-a="play" data-m="quiz" data-k="random">' + glyph('quiz') + '<span><b>Name That Topology</b><small>10 quick questions</small></span><span class="chev">›</span></button>' +
 '<button class="listrow" data-a="play" data-m="ports" data-k="random">' + glyph('ports') + '<span><b>Ports &amp; Protocols</b><small>10 quick questions' + (portsMissed().length ? ' · ' + portsMissed().length + ' to retry' : '') + '</small></span><span class="chev">›</span></button>' +
+'<button class="listrow" data-a="portslearn">' + glyph('ports') + '<span><b>Learn the ports</b><small>Port map, safe pairs, TCP vs UDP</small></span><span class="chev">›</span></button>' +
 '<h3 class="sec">Unlimited practice</h3><p class="secsub">A fresh random puzzle every tap.</p>' +
 '<div class="lbl" style="margin-top:2px">Prefix range · Full Stack &amp; Boundaries</div>' +
 '<div class="seg" role="radiogroup" aria-label="Prefix range for Full Stack and Boundaries practice">' + Object.keys(RANGES).map((k) => '<button role="radio" aria-checked="' + (rangeKey() === k) + '" class="' + (rangeKey() === k ? 'on' : '') + '" data-a="range" data-v="' + k + '">' + RANGES[k][2] + '</button>').join('') + '</div>' +
@@ -62,7 +63,7 @@ return '<div class="stack2"><button class="cta go" data-a="share" data-v="' + sh
 }
 
 function render() {
-const V = { home: vHome, fs: vFS, fsdone: vFSDone, bd: vBD, bddone: vBDDone, fit: vFit, fitdone: vFitDone, wire: vWire, wiredone: vWireDone, quiz: vQuiz, quizdone: vQuizDone };
+const V = { portslearn: vPortsLearn, home: vHome, fs: vFS, fsdone: vFSDone, bd: vBD, bddone: vBDDone, fit: vFit, fitdone: vFitDone, wire: vWire, wiredone: vWireDone, quiz: vQuiz, quizdone: vQuizDone };
 app.dataset.view = view;
 app.innerHTML = (V[view] || vHome)() + (howto && view !== 'home' ? vHow() : '') + (sheet === 'settings' ? vSettings() : '');
 if (fx.bad || fx.shake !== undefined || fx.shakeBtn) buzz(0); else if (fx.solved !== undefined || fx.fill || fx.got || fx.mark !== undefined || fx.pick) buzz(1);

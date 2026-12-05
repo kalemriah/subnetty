@@ -8,6 +8,7 @@ Builds before 1.0.1 were private pre-release builds. They were first labelled 1.
 
 ### Added
 - **Ports & Protocols** (under More games): 10-question rounds on the Network+ N10-009 ports (objective 1.4): port to protocol, protocol to port, TCP or UDP, and real firewall problems. Every answer explains why. Ports you miss come back first next round until you get them right (follows the Save progress switch). First cut of Sprint 7; the timed match game and daily set come later.
+- **Learn the ports** (home screen, and after a Ports round): the ports grouped by job (web, email, remote access, files, directory, network basics, monitoring, database and voice), the unsafe → secure pairs, a TCP handshake vs UDP diagram, and a firewall diagram showing how the scenario questions think.
 
 ### Changed
 - **Home screen:** tappable things now look tappable. Starter sets start open with a ▾ arrow; "Unlimited practice" is a section heading instead of a fake button; the range chips are labelled "Prefix range · Full Stack & Boundaries". (#1, #2)

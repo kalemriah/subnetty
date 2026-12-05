@@ -16,6 +16,7 @@ if (a === 'togglesave') { setSaving(!saveOn()); toast(saveOn() ? 'Saving progres
 if (a === 'clearprog') { if (!clearArm) { clearArm = true; render(); setTimeout(() => { clearArm = false; if (sheet) render(); }, 3000); return; } clearArm = false; clearProgress(); toast('Saved progress cleared'); render(); return; }
 if (a === 'copylog') { copyLog(); return; }
 if (a === 'home') { view = 'home'; render(); window.scrollTo(0, 0); }
+else if (a === 'portslearn') { view = 'portslearn'; render(); window.scrollTo(0, 0); }
 else if (a === 'play') begin(b.dataset.m, b.dataset.k, Number(v || 0));
 else if (a === 'key') { if (view === 'wire') wireKey(v); else fsKey(v); }
 else if (a === 'wsel') { if (wire && wire.phase === 'assign') { wire.sel = v; wire.typed = ''; const sg = wire.z.segs.find((x) => x.id === v); wire.note = wire.asg[v] ? 'Re-enter ' + sg.name + ' to change it.' : ''; wire.tone = ''; render(); } }

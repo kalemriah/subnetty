@@ -106,6 +106,6 @@ const head = ports ? (sc === quiz.qs.length ? 'Port master.' : sc >= 7 ? 'Solid 
 return topbar('Results') + '<div class="pad done"><h1>' + head + '</h1><div class="sub">' + sc + ' of ' + quiz.qs.length + ' correct</div>' + grid +
 (missed.length ? '<table><thead><tr><th>Review</th></tr></thead><tbody>' + missed.map((q) => '<tr><td><b>' + q.a + '</b> — ' + q.why + '</td></tr>').join('') + '</tbody></table>' : '') +
 (ports && missed.length ? '<div class="lbl" style="text-align:center">The ones you missed come back first next round.</div>' : '') +
-'<div class="stack2"><button class="cta go" data-a="share" data-v="quiz">Share result</button><button class="ghost" data-a="play" data-m="' + (ports ? 'ports' : 'quiz') + '" data-k="random">New round</button><button class="ghost" data-a="home">Home</button></div><div id="copyhost"></div></div>';
+'<div class="stack2"><button class="cta go" data-a="share" data-v="quiz">Share result</button><button class="ghost" data-a="play" data-m="' + (ports ? 'ports' : 'quiz') + '" data-k="random">New round</button>' + (ports ? '<button class="ghost" data-a="portslearn">Learn the ports</button>' : '') + '<button class="ghost" data-a="home">Home</button></div><div id="copyhost"></div></div>';
 }
 

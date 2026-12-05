@@ -72,3 +72,53 @@ const m = portsMissed().filter((k) => k !== q.key);
 if (!ok) m.push(q.key);
 store.set('portsMissed', m.slice(-12));
 }
+
+/* ---------- Learn the ports (cheat sheet: groups, safe pairs, TCP vs UDP, firewall) ---------- */
+const PORT_GROUPS = [
+['Web', ['HTTP', 'HTTPS']],
+['Email', ['SMTP', 'SMTP over TLS']],
+['Remote access', ['SSH / SFTP', 'Telnet', 'RDP']],
+['Files', ['FTP', 'TFTP', 'SMB']],
+['Directory', ['LDAP', 'LDAPS']],
+['Network basics', ['DNS', 'DHCP', 'NTP']],
+['Monitoring and logs', ['SNMP', 'Syslog']],
+['Database and voice', ['SQL Server', 'SIP']]
+];
+const PORT_PAIRS = [['Telnet', '23', 'SSH', '22'], ['HTTP', '80', 'HTTPS', '443'], ['LDAP', '389', 'LDAPS', '636'], ['FTP', '20, 21', 'SFTP', '22'], ['SMTP', '25', 'SMTP over TLS', '587'], ['SIP', '5060', 'SIP over TLS', '5061']];
+const portRow = (name) => PORTS.find((p) => p[0] === name);
+function tcpUdpSvg() {
+const arrow = (x1, y1, x2, y2, label, d) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)" class="draw" style="animation-delay:' + d + 'ms"/><text x="' + ((x1 + x2) / 2) + '" y="' + ((y1 + y2) / 2 - 5) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink)">' + label + '</text>';
+const lane = (x, t) => '<text x="' + x + '" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="var(--acc-t)">' + t + '</text><rect x="' + (x - 62) + '" y="26" width="34" height="22" rx="5" fill="var(--g2)"/><text x="' + (x - 45) + '" y="41" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">PC</text><rect x="' + (x + 28) + '" y="26" width="34" height="22" rx="5" fill="var(--g2)"/><text x="' + (x + 45) + '" y="41" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">SERVER</text><line x1="' + (x - 45) + '" y1="50" x2="' + (x - 45) + '" y2="190" stroke="var(--line)" stroke-width="2"/><line x1="' + (x + 45) + '" y1="50" x2="' + (x + 45) + '" y2="190" stroke="var(--line)" stroke-width="2"/>';
+return '<svg viewBox="0 0 320 200" class="topo" role="img" aria-label="TCP does a three-way handshake before data; UDP just sends">' +
+'<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>' +
+lane(80, 'TCP') + arrow(35, 70, 125, 82, 'SYN', 100) + arrow(125, 98, 35, 110, 'SYN-ACK', 300) + arrow(35, 126, 125, 138, 'ACK', 500) + arrow(35, 160, 125, 172, 'data ✓', 700) +
+lane(240, 'UDP') + arrow(195, 70, 285, 82, 'data', 200) + arrow(195, 104, 285, 116, 'data', 400) + arrow(195, 138, 285, 150, 'data', 600) +
+'<text x="240" y="184" text-anchor="middle" font-size="10" font-weight="700" fill="var(--mute)">no handshake, no receipt</text></svg>';
+}
+function firewallSvg() {
+const srv = [['Web', 'TCP 443', 30], ['Mail', 'TCP 587', 70], ['Files', 'TCP 445', 110], ['Domain ctrl', 'TCP 389 / 636', 150], ['DNS', 'UDP 53', 190]];
+let s = '<svg viewBox="0 0 320 220" class="topo" role="img" aria-label="A PC reaches servers through a firewall, one open port per service">' +
+'<rect x="10" y="95" width="46" height="30" rx="5" fill="var(--g2)" class="nodepop"/><text x="33" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">PC</text>' +
+'<text x="129" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="var(--warn)">FIREWALL</text><rect x="120" y="18" width="18" height="196" rx="3" fill="var(--warn)" opacity=".85"/>';
+srv.forEach(([n, p, y], i) => {
+s += '<line x1="56" y1="110" x2="232" y2="' + (y + 12) + '" stroke="var(--ink)" stroke-width="2" class="draw" style="animation-delay:' + (150 + i * 120) + 'ms"/>' +
+'<rect x="119" y="' + (110 + (y + 12 - 110) * 73 / 176 - 6).toFixed(1) + '" width="20" height="12" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>' +
+'<rect x="232" y="' + y + '" width="80" height="26" rx="5" fill="var(--soft)" stroke="var(--ink)" stroke-width="2" class="nodepop" style="animation-delay:' + i * 60 + 'ms"/>' +
+'<text x="272" y="' + (y + 11) + '" text-anchor="middle" font-size="9" font-weight="800" fill="var(--ink)">' + n + '</text><text x="272" y="' + (y + 22) + '" text-anchor="middle" font-size="9" font-weight="700" fill="var(--acc-t)">' + p + '</text>';
+});
+return s + '</svg>';
+}
+function vPortsLearn() {
+const chip = (name) => { const p = portRow(name); return '<div style="display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><b style="font-size:20px;min-width:96px;color:var(--acc-t)">' + p[1] + '</b><span style="flex:1"><b>' + p[0] + '</b>' + (p[2] ? ' <span class="lbl">' + p[2] + '</span>' : '') + '<br><small style="color:var(--mute)">' + p[3] + '</small></span></div>'; };
+const groups = PORT_GROUPS.map(([g, names]) => '<div class="hintbox" style="margin-top:10px"><div class="lbl" style="text-transform:uppercase;letter-spacing:.04em">' + g + '</div>' + names.map(chip).join('') + '</div>').join('');
+const pairs = '<table><thead><tr><th>Plain text</th><th></th><th>Secure version</th></tr></thead><tbody>' + PORT_PAIRS.map(([a, ap, b, bp]) => '<tr><td>' + a + ' <b>' + ap + '</b></td><td style="color:var(--acc-t)">→</td><td>' + b + ' <b>' + bp + '</b></td></tr>').join('') + '</tbody></table>';
+return topbar(CONFIG.name, 'PORTS', 'ports') + '<div class="pad">' +
+'<h1 style="margin:14px 0 2px">Learn the ports</h1><div class="lbl">The Network+ list (N10-009, objective 1.4), grouped by job. Learn the groups, not 19 random numbers.</div>' +
+'<h3 class="sec">1 · Ports by job</h3>' + groups +
+'<h3 class="sec">2 · Unsafe → safe pairs</h3><p class="secsub">The exam asks for the secure alternative. Each plain-text protocol has an encrypted partner.</p>' + pairs +
+'<h3 class="sec">3 · TCP or UDP?</h3><div class="topobox">' + tcpUdpSvg() + '</div>' +
+'<div class="hintbox"><b>TCP</b> shakes hands first and confirms delivery: use it when the data must arrive intact (web, email, files, remote access, directory, databases).<br><b>UDP</b> just sends: small, fast, a lost packet is fine or retried (DNS lookups, DHCP, NTP, SNMP, Syslog, TFTP).</div>' +
+'<h3 class="sec">4 · How the scenario questions think</h3><div class="topobox">' + firewallSvg() + '</div>' +
+'<div class="hintbox">A firewall opens one door per service. "Users can\'t reach X" questions are really "which door is closed?" Name the service, then its port. Names fail but IPs work? DNS 53. 169.254 addresses? DHCP 67/68.</div>' +
+'<div class="stack2" style="margin-top:18px"><button class="cta go" data-a="play" data-m="ports" data-k="random">Start a round</button><button class="ghost" data-a="home">Home</button></div><div style="height:24px"></div></div>';
+}
