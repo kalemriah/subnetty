@@ -1,10 +1,10 @@
 /* Offline support. Bump VERSION whenever you deploy changes so players get the new files. */
-const VERSION = 'subnetty-1.0.1';
+const VERSION = 'subnetty-1.0.1-ports';
 const SHELL = [
   '/', '/index.html', '/manifest.webmanifest',
   '/css/themes.css', '/css/base.css', '/css/desktop.css',
   '/js/config.js', '/js/core.js', '/js/puzzles.js',
-  '/js/modes/fullstack.js', '/js/modes/boundaries.js', '/js/modes/fit.js', '/js/modes/wire.js', '/js/modes/topology.js',
+  '/js/modes/fullstack.js', '/js/modes/boundaries.js', '/js/modes/fit.js', '/js/modes/wire.js', '/js/modes/topology.js', '/js/modes/ports.js',
   '/js/ui.js', '/js/main.js',
   '/icons/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png'
 ];

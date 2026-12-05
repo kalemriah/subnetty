@@ -7,7 +7,8 @@ fs: ['One host, six answers.', ['Work out the mask, network, broadcast, usable h
 bd: ['Tap the edges of the block.', ['Work out which block the host lives in.', 'Tap the network, first host, last host, broadcast, then the next network.', 'A wrong tap tells you what you hit. Three misses reveals the answer.']],
 fit: ['Pack the /24.', ['Tap a block to split it in half.', 'Tap a team, then tap a block big enough for it. Tap a placed team to lift it off.', 'Use the smallest block that fits every team for a Perfect fit. Undo any time.']],
 wire: ['Address a real network.', ['Every LAN and every router-to-router link needs its own subnet from the /24.', 'Tap a segment, then type where it starts and its prefix, like 64/26.', 'Router links only need 2 hosts. Finish by setting one PC\'s gateway, then watch the packet travel.']],
-quiz: ['Name that topology.', ['Ten quick questions: name the diagram, or answer the fact.', 'Every answer explains why, so even misses teach you something.']]
+quiz: ['Name that topology.', ['Ten quick questions: name the diagram, or answer the fact.', 'Every answer explains why, so even misses teach you something.']],
+ports: ['Know your ports.', ['Ten quick questions on the Network+ ports: port to protocol, protocol to port, TCP or UDP, and real firewall problems.', 'Every answer explains why.', 'Ports you miss come back first next round, until you get them right.', 'New to them? Open Learn the ports from the home screen first.']]
 };
 let howto = null;
 const vHow = () => { const h = HOWTO[howto]; return '<div class="sheet-bg" data-a="closehow"><div class="sheet" data-a="noop" role="dialog" aria-modal="true" aria-label="How to play"><div class="lbl">How to play · ' + MODES[howto] + '</div><h2>' + h[0] + '</h2><ul>' + h[1].map((x) => '<li>' + x + '</li>').join('') + '</ul><button class="cta go" data-a="closehow">Let\'s play</button></div></div>'; };
@@ -18,13 +19,14 @@ const keypad = (slash) => '<div class="keys">' + ['1', '2', '3', '4', '5', '6', 
 const resColor = (r) => !r.t ? 'var(--x)' : r.t === 1 ? 'var(--g)' : r.t === 2 ? 'var(--y)' : 'var(--o)';
 const nColor = (t) => resColor({ t });
 
-const ACC = { fs: 'var(--m-fs)', bd: 'var(--m-bd)', fit: 'var(--m-fit)', wire: 'var(--m-wire)', quiz: 'var(--m-quiz)' };
+const ACC = { fs: 'var(--m-fs)', bd: 'var(--m-bd)', fit: 'var(--m-fit)', wire: 'var(--m-wire)', quiz: 'var(--m-quiz)', ports: 'var(--m-quiz)' };
 const GLYPH = {
 fs: '<path d="M5 7h14M5 12h14M5 17h9"/>',
 bd: '<path d="M3 12h18M6 8v8M18 8v8"/>',
 fit: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M12 12h8"/>',
 wire: '<circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M8.5 7h7M6 9.5V18h4"/>',
-quiz: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M11 7.2 6.2 15.8M13 7.2l4.8 8.6M7.5 18h9"/>'
+quiz: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M11 7.2 6.2 15.8M13 7.2l4.8 8.6M7.5 18h9"/>',
+ports: '<rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 12h2M11 12h2M15 12h2M8 8V5h8v3"/>'
 };
 const glyph = (m) => '<span class="gly" style="background:' + ACC[m] + '"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">' + GLYPH[m] + '</svg></span>';
 function vHome() {
@@ -39,6 +41,8 @@ return '<div class="top"><span style="width:44px"></span><span class="logo">' + 
 '<div class="lbl" style="text-align:center;margin-top:10px">New puzzles in <span id="cd">' + countdown() + '</span></div>' +
 '<h3 class="sec">More games</h3>' +
 '<button class="listrow" data-a="play" data-m="quiz" data-k="random">' + glyph('quiz') + '<span><b>Name That Topology</b><small>10 quick questions</small></span><span class="chev">›</span></button>' +
+'<button class="listrow" data-a="play" data-m="ports" data-k="random">' + glyph('ports') + '<span><b>Ports &amp; Protocols</b><small>10 quick questions' + (portsMissed().length ? ' · ' + portsMissed().length + ' to retry' : '') + '</small></span><span class="chev">›</span></button>' +
+'<button class="listrow" data-a="portslearn">' + glyph('ports') + '<span><b>Learn the ports</b><small>Port map, safe pairs, TCP vs UDP</small></span><span class="chev">›</span></button>' +
 '<h3 class="sec">Unlimited practice</h3><p class="secsub">A fresh random puzzle every tap.</p>' +
 '<div class="lbl" style="margin-top:2px">Prefix range · Full Stack &amp; Boundaries</div>' +
 '<div class="seg" role="radiogroup" aria-label="Prefix range for Full Stack and Boundaries practice">' + Object.keys(RANGES).map((k) => '<button role="radio" aria-checked="' + (rangeKey() === k) + '" class="' + (rangeKey() === k ? 'on' : '') + '" data-a="range" data-v="' + k + '">' + RANGES[k][2] + '</button>').join('') + '</div>' +
@@ -59,7 +63,7 @@ return '<div class="stack2"><button class="cta go" data-a="share" data-v="' + sh
 }
 
 function render() {
-const V = { home: vHome, fs: vFS, fsdone: vFSDone, bd: vBD, bddone: vBDDone, fit: vFit, fitdone: vFitDone, wire: vWire, wiredone: vWireDone, quiz: vQuiz, quizdone: vQuizDone };
+const V = { portslearn: vPortsLearn, home: vHome, fs: vFS, fsdone: vFSDone, bd: vBD, bddone: vBDDone, fit: vFit, fitdone: vFitDone, wire: vWire, wiredone: vWireDone, quiz: vQuiz, quizdone: vQuizDone };
 app.dataset.view = view;
 app.innerHTML = (V[view] || vHome)() + (howto && view !== 'home' ? vHow() : '') + (sheet === 'settings' ? vSettings() : '');
 if (fx.bad || fx.shake !== undefined || fx.shakeBtn) buzz(0); else if (fx.solved !== undefined || fx.fill || fx.got || fx.mark !== undefined || fx.pick) buzz(1);
@@ -75,7 +79,7 @@ const h = fs.res.filter((r) => r.h).length;
 return CONFIG.name + ' Full Stack ' + tag(fs.meta) + ' ' + fs.res.filter((r) => r.t > 0).length + '/6' + (h ? ' (' + h + ' hint' + (h > 1 ? 's' : '') + ')' : '') + '\n' + sq;
 }
 if (kind === 'wire') return CONFIG.name + ' Wire It ' + tag(wire.meta) + (wire.result.clean ? ' Clean' : '') + '\n' + wire.result.rows.map((x) => x.ok && x.tries === 1 ? '🟩' : x.ok ? '🟦' : '⬜').join('') + (wire.gwOk === 1 ? '🟩' : wire.gwOk ? '🟦' : '⬛') + ' 📦';
-if (kind === 'quiz') return CONFIG.name + ' Topology ' + quiz.res.filter(Boolean).length + '/' + quiz.res.length + '\n' + quiz.res.map((x) => x ? '🟩' : '⬛').join('');
+if (kind === 'quiz') return CONFIG.name + (quiz.mode === 'ports' ? ' Ports ' : ' Topology ') + quiz.res.filter(Boolean).length + '/' + quiz.res.length + '\n' + quiz.res.map((x) => x ? '🟩' : '⬛').join('');
 if (kind === 'bd') return CONFIG.name + ' Boundaries ' + tag(bd.meta) + '\n' + bd.res.map((r) => !r ? '⬛' : r === 1 ? '🟩' : r === 2 ? '🟦' : '⬜').join('');
 const r = fit.result;
 return CONFIG.name + ' Fit ' + tag(fit.meta) + (r.perfect ? ' Perfect' : '') + '\n' + r.rows.map((x) => x.ok ? '🟩' : '🟦').join('') + '\n' + fit.splits + ' splits';

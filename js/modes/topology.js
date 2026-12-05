@@ -72,12 +72,13 @@ function quizPick(i) {
 if (!quiz || quiz.picked !== null) return;
 const q = quiz.qs[quiz.at], ok = q.opts[i] === q.a;
 quiz.picked = i; quiz.res.push(ok ? 1 : 0); fx.pick = true; if (!ok) fx.bad = true;
-log({ type: 'quiz-answer', q: q.kind === 'pic' ? 'pic:' + q.t : q.q, picked: q.opts[i], correct: ok });
+log({ type: quiz.mode === 'ports' ? 'ports-answer' : 'quiz-answer', q: q.key || (q.kind === 'pic' ? 'pic:' + q.t : q.q), picked: q.opts[i], correct: ok });
+if (quiz.mode === 'ports') portsRemember(q, ok);
 render();
 }
 function quizNext() {
 quiz.at++; quiz.picked = null;
-if (quiz.at >= quiz.qs.length) { log({ type: 'quiz-done', score: quiz.res.filter(Boolean).length }); view = 'quizdone'; }
+if (quiz.at >= quiz.qs.length) { log({ type: quiz.mode === 'ports' ? 'ports-done' : 'quiz-done', score: quiz.res.filter(Boolean).length }); view = 'quizdone'; }
 render(); window.scrollTo(0, 0);
 }
 function vQuiz() {
@@ -90,8 +91,9 @@ else if (done && i === quiz.picked) cls += ' wrong shake';
 return '<button class="' + cls + '" data-a="qpick" data-v="' + i + '"' + (done ? ' aria-disabled="true"' : '') + '>' + o + '</button>';
 }).join('');
 const fb = done ? '<div class="hintbox" style="margin-top:12px"><b>' + (quiz.res[quiz.res.length - 1] ? 'Correct. ' : 'It\'s ' + q.a + '. ') + '</b>' + q.why + '</div><button class="cta" style="margin-top:12px" data-a="qnext">' + (quiz.at + 1 < quiz.qs.length ? 'Next' : 'See results') + '</button>' : '';
-return topbar(CONFIG.name, 'TOPOLOGY', 'quiz') + prog +
-'<div class="pad"><div class="lbl" style="margin-top:12px">Question ' + (quiz.at + 1) + ' of ' + quiz.qs.length + '</div><div class="q" style="font-size:20px;margin-top:4px">' + q.q + '</div>' +
+const ports = quiz.mode === 'ports';
+return topbar(CONFIG.name, ports ? 'PORTS' : 'TOPOLOGY', ports ? 'ports' : 'quiz') + prog +
+'<div class="pad"><div class="lbl" style="margin-top:12px">Question ' + (quiz.at + 1) + ' of ' + quiz.qs.length + (q.again ? ' · <span style="color:var(--warn)">missed last time</span>' : '') + '</div><div class="q" style="font-size:20px;margin-top:4px">' + q.q + '</div>' +
 (q.kind === 'pic' ? '<div class="topobox">' + topoSvg(q.t) + '</div>' : '') +
 '<div class="opts">' + opts + '</div>' + fb + '<div style="height:24px"></div></div>';
 }
@@ -99,8 +101,11 @@ function vQuizDone() {
 const sc = quiz.res.filter(Boolean).length;
 const grid = '<div class="grid" style="flex-wrap:wrap">' + quiz.res.map((r, i) => '<i class="bounce" style="width:26px;height:26px;animation-delay:' + i * 60 + 'ms;background:' + (r ? 'var(--g)' : 'var(--x)') + '"></i>').join('') + '</div>';
 const missed = quiz.qs.filter((q, i) => !quiz.res[i]);
-return topbar('Results') + '<div class="pad done"><h1>' + (sc === quiz.qs.length ? 'Topology pro.' : sc >= 7 ? 'Solid layout.' : 'Keep mapping.') + '</h1><div class="sub">' + sc + ' of ' + quiz.qs.length + ' correct</div>' + grid +
+const ports = quiz.mode === 'ports';
+const head = ports ? (sc === quiz.qs.length ? 'Port master.' : sc >= 7 ? 'Solid recall.' : 'Keep drilling.') : (sc === quiz.qs.length ? 'Topology pro.' : sc >= 7 ? 'Solid layout.' : 'Keep mapping.');
+return topbar('Results') + '<div class="pad done"><h1>' + head + '</h1><div class="sub">' + sc + ' of ' + quiz.qs.length + ' correct</div>' + grid +
 (missed.length ? '<table><thead><tr><th>Review</th></tr></thead><tbody>' + missed.map((q) => '<tr><td><b>' + q.a + '</b> — ' + q.why + '</td></tr>').join('') + '</tbody></table>' : '') +
-'<div class="stack2"><button class="cta go" data-a="share" data-v="quiz">Share result</button><button class="ghost" data-a="play" data-m="quiz" data-k="random">New round</button><button class="ghost" data-a="home">Home</button></div><div id="copyhost"></div></div>';
+(ports && missed.length ? '<div class="lbl" style="text-align:center">The ones you missed come back first next round.</div>' : '') +
+'<div class="stack2"><button class="cta go" data-a="share" data-v="quiz">Share result</button><button class="ghost" data-a="play" data-m="' + (ports ? 'ports' : 'quiz') + '" data-k="random">New round</button>' + (ports ? '<button class="ghost" data-a="portslearn">Learn the ports</button>' : '') + '<button class="ghost" data-a="home">Home</button></div><div id="copyhost"></div></div>';
 }
 

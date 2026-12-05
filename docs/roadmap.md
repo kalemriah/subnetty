@@ -38,6 +38,8 @@ About 6–8 hours in total. Estimates include Issue → branch → PR → previe
 
 Order logic: quick wins first to learn the workflow, then fixes that help daily practice now, then stats before the weak-spots card that depends on them, and the release last.
 
+> **Order decided 12-04 (grill):** 1.1.0 (Sprint 2 C-E) by end of January 2027, one session per weekend; then **Sprint 7 Ports & Protocols moves up** (Net+ material, Subnetty is for Kalem first); then Sprints 3-6.
+
 ## Sprint 3: Learning pass
 From the Nov 28 night playtests, including two first-time players. Principle: keep the real technical terms front and centre, and make sure each one is explained. Never dumb the content down.
 1. **Basics page + tappable terms.** Reached from the ? button: prefix, mask, block size, network, broadcast, usable hosts, the −2 rule, each with a one-line example. Key words in hints are tappable for a one-line definition.
@@ -63,6 +65,15 @@ From the Nov 28 night playtests, including two first-time players. Principle: ke
 
 ## Sprint 6: Octet mode
 - Flip 8 bits to match a number (192 = 11000000) and build mask octets fast
+
+## Sprint 7: Ports & Protocols (idea from Kalem, 12-04)
+- ✅ **First cut (Dec 4, branch `ports-mode`):** a 10-question round on the quiz screens: port ↔ protocol, TCP/UDP, 13 firewall scenarios, and missed ports come back first next round. List checked against Professor Messer's N10-009 1.4 lesson (19 entries; IMAP/POP3 are named in the objective without ports, so left out). Shipped early because Kalem wanted to drill ports now.
+Network+ (N10-009) expects about 25–30 well-known ports, and they're the part Kalem hasn't memorized. Same rules as the subnetting modes: hints teach, wrong answers explain.
+- **Match:** drag each protocol to its port (and TCP/UDP), timed, a new daily set
+- **Flashcards with spaced repetition:** the ones you miss come back sooner (pairs well with weak-spot practice below)
+- **Scenario questions:** "A user can't RDP in; which port must the firewall allow?" (how the exam actually asks)
+- Start with the Network+ list: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, TFTP 69, HTTP 80, POP3 110, NTP 123, IMAP 143, SNMP 161/162, LDAP 389, HTTPS 443, SMB 445, Syslog 514, SMTPS 587, LDAPS 636, IMAPS 993, POP3S 995, SQL Server 1433, MySQL 3306, RDP 3389, SIP 5060/5061
+- Check the final list against the official N10-009 objectives before building
 
 ## Later (backlog)
 - **Weak-spot practice:** uses the new stats and play log to serve more of what you miss
