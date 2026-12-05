@@ -86,7 +86,7 @@ let fs = null, fit = null, bd = null, wire = null, quiz = null;
 let fx = {};
 const MAXT = 4;
 const hintsOn = () => store.get().hints !== false;
-const MODES = { fs: 'Full Stack', bd: 'Boundaries', fit: 'Fit', wire: 'Wire It', quiz: 'Topology' };
+const MODES = { fs: 'Full Stack', bd: 'Boundaries', fit: 'Fit', wire: 'Wire It', quiz: 'Topology', ports: 'Ports & Protocols' };
 
 /* ---------- Daily progress + streak ---------- */
 function markDaily(mode, result) {

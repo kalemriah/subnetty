@@ -67,6 +67,7 @@ From the Nov 28 night playtests, including two first-time players. Principle: ke
 - Flip 8 bits to match a number (192 = 11000000) and build mask octets fast
 
 ## Sprint 7: Ports & Protocols (idea from Kalem, 12-04)
+- ✅ **First cut (Dec 4, branch `ports-mode`):** a 10-question round on the quiz screens: port ↔ protocol, TCP/UDP, 13 firewall scenarios, and missed ports come back first next round. List checked against Professor Messer's N10-009 1.4 lesson (19 entries; IMAP/POP3 are named in the objective without ports, so left out). Shipped early because Kalem wanted to drill ports now.
 Network+ (N10-009) expects about 25–30 well-known ports, and they're the part Kalem hasn't memorized. Same rules as the subnetting modes: hints teach, wrong answers explain.
 - **Match:** drag each protocol to its port (and TCP/UDP), timed, a new daily set
 - **Flashcards with spaced repetition:** the ones you miss come back sooner (pairs well with weak-spot practice below)

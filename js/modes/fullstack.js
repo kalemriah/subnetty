@@ -4,6 +4,7 @@ const metaLabel = (m, z) => m.kind === 'daily' ? 'Daily #' + dayNum() + ' · ' +
 function begin(mode, kind, idx) {
 if (!store.get()['seen_' + mode]) { howto = mode; store.set('seen_' + mode, 1); }
 if (mode === 'quiz') { startQuiz({ kind: 'random' }); fx = {}; render(); window.scrollTo(0, 0); return; }
+if (mode === 'ports') { startPorts({ kind: 'random' }); fx = {}; render(); window.scrollTo(0, 0); return; }
 const z = kind === 'daily' ? daily(mode) : kind === 'random' ? randomPuzzle(mode) : (mode === 'fs' ? FS : FIT)[idx];
 const meta = { kind, idx };
 if (mode === 'fs') {
